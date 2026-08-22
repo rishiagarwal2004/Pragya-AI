@@ -19,7 +19,9 @@ import leaderboardRoutes from "./routes/leaderboardRoutes.js";
 const app = express();
 
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
-app.use(cors({ origin: clientUrl }));
+app.use(cors({
+  origin:"https://study-mate-6pn0t1dcf-rishiagarwal2004s-projects.vercel.app"
+}))
 app.use(express.json({ limit: "2mb" }));
 
 const aiLimiter = rateLimit({
@@ -68,8 +70,6 @@ const startServer = async () => {
     process.exit(1);
   }
 };
-app.use(cors({
-  origin:"https://study-mate-6pn0t1dcf-rishiagarwal2004s-projects.vercel.app"
-}))
+
 
 startServer();
