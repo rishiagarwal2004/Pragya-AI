@@ -68,5 +68,8 @@ const startServer = async () => {
     process.exit(1);
   }
 };
+app.use(cors({
+  origin:"https://study-mate-6pn0t1dcf-rishiagarwal2004s-projects.vercel.app"
+}))
 
 startServer();
