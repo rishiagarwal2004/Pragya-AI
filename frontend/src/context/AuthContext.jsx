@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+} from "react";
+
 import api from "../api/axios.js";
 
 const AuthContext = createContext(null);
@@ -10,25 +16,52 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const token = localStorage.getItem("token");
+
     if (storedUser && token) {
       setUser(JSON.parse(storedUser));
     }
+
     setLoading(false);
   }, []);
 
   const login = async (email, password) => {
-    const { data } = await api.post("/auth/login", { email, password });
+    const { data } = await api.post("/auth/login", {
+      email,
+      password,
+    });
+
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data));
+
     setUser(data);
+
     return data;
   };
 
   const register = async (name, email, password) => {
-    const { data } = await api.post("/auth/register", { name, email, password });
+    const { data } = await api.post("/auth/register", {
+      name,
+      email,
+      password,
+    });
+
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data));
+
     setUser(data);
+
+    return data;
+  };
+
+  const googleLogin = async (token) => {
+    localStorage.setItem("token", token);
+
+    const { data } = await api.get("/auth/me");
+
+    localStorage.setItem("user", JSON.stringify(data));
+
+    setUser(data);
+
     return data;
   };
 
@@ -39,7 +72,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        register,
+        googleLogin,
+        logout,
+        loading,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -16,20 +16,33 @@ import flashcardRoutes from "./routes/flashcardRoutes.js";
 import noteRoutes from "./routes/noteRoutes.js";
 import leaderboardRoutes from "./routes/leaderboardRoutes.js";
 
+import passport from "./config/passport.js";
+
 const app = express();
 
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
-app.use(cors({
-  origin:"https://study-mate-6pn0t1dcf-rishiagarwal2004s-projects.vercel.app"
-}))
+
+// CORS
+app.use(
+  cors({
+    origin: clientUrl,
+    credentials: true,
+  })
+);
+
 app.use(express.json({ limit: "2mb" }));
+
+// Passport
+app.use(passport.initialize());
 
 const aiLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 20,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many AI requests. Please wait a minute and try again." },
+  message: {
+    message: "Too many AI requests. Please wait a minute and try again.",
+  },
 });
 
 app.use("/api/chat", aiLimiter);
@@ -64,12 +77,14 @@ const PORT = Number(process.env.PORT) || 5000;
 const startServer = async () => {
   try {
     await connectDB();
-    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
   } catch (error) {
     console.error("Server startup failed:", error.message);
     process.exit(1);
   }
 };
-
 
 startServer();
