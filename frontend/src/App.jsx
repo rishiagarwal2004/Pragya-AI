@@ -12,6 +12,7 @@ import Flashcards from "./pages/Flashcards.jsx";
 import Notes from "./pages/Notes.jsx";
 import Leaderboard from "./pages/Leaderboard.jsx";
 import OAuthSuccess from "./pages/OAuthSuccess.jsx";
+import PracticeArea from "./pages/PracticeArea";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Route path="/notes" element={<ProtectedRoute><Notes /></ProtectedRoute>} />
           <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
           <Route path="/oauth-success" element={<OAuthSuccess />} />
+          <Route path="/practice" element={<PracticeArea />} />
         </Routes>
       </main>
     </>

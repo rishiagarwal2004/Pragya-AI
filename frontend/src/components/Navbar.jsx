@@ -15,7 +15,8 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <span className="logo-dot" /> StudyMate AI
+        <span className="logo-dot" />
+        <span className="pragya-logo">Pragya - AI</span>
       </div>
       <div className="navbar-links">
         <NavLink to="/" end>Dashboard</NavLink>
@@ -26,6 +27,7 @@ const Navbar = () => {
         <NavLink to="/flashcards">Flashcards</NavLink>
         <NavLink to="/notes">Notes</NavLink>
         <NavLink to="/leaderboard">Leaderboard</NavLink>
+        <NavLink to="/practice">Practice Area</NavLink>
       </div>
       <div className="navbar-user">
         <span>Hi, {user.name?.split(" ")[0]}</span>

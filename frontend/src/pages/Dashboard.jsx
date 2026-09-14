@@ -91,6 +91,10 @@ const Dashboard = () => {
           <h3>🏆 Leaderboard</h3>
           <p>See how your points and streak stack up against others.</p>
         </Link>
+        <Link to="/practice" className="feature-card">
+          <h3>🧠 Practice Area</h3>
+          <p>See how your learning , solve a problems .</p>
+        </Link>        
       </div>
 
       <div className="recent-section">

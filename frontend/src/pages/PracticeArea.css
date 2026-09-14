@@ -1,0 +1,601 @@
+/* =========================================
+   PRACTICE AREA - FULL SCREEN
+========================================= */
+
+.practice-page {
+  position: fixed;
+
+  /* Navbar ke neeche se start */
+  top: 82px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 100vw;
+  height: calc(100vh - 82px);
+
+  margin: 0;
+  padding: 0;
+
+  background: #f7f4ee;
+  color: #172554;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  z-index: 5;
+}
+
+
+/* =========================================
+   TOP TOOLBAR
+========================================= */
+
+.practice-toolbar {
+  width: 100%;
+  height: 68px;
+  min-height: 68px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 22px;
+  gap: 14px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #ddd8ce;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   RUN BUTTON
+========================================= */
+
+.run-button {
+  border: none;
+
+  background: #5cb85c;
+  color: white;
+
+  height: 46px;
+
+  padding: 0 20px;
+
+  border-radius: 24px;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  transition: 0.2s ease;
+}
+
+.run-button:hover {
+  background: #4cae4c;
+}
+
+.run-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+
+/* =========================================
+   FILE NAME
+========================================= */
+
+.file-name {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 16px;
+
+  color: #273469;
+}
+
+.edit-icon {
+  color: #777;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   SPACER
+========================================= */
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.toolbar-button {
+  height: 46px;
+
+  padding: 0 17px;
+
+  background: #ffffff;
+
+  border: 1px solid #d9d4ca;
+
+  border-radius: 7px;
+
+  color: #172554;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-button:hover {
+  background: #f5f2ec;
+}
+
+
+/* =========================================
+   LANGUAGE SELECT
+========================================= */
+
+.language-wrapper {
+  height: 46px;
+}
+
+.language-select {
+  height: 46px;
+
+  min-width: 105px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #d9d4ca;
+
+  border-radius: 7px;
+
+  color: #172554;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  outline: none;
+}
+
+.language-select:hover {
+  background: #f7f5f1;
+}
+
+
+/* =========================================
+   SETTINGS
+========================================= */
+
+.settings-button {
+  width: 50px;
+  height: 46px;
+
+  border: 1px solid #d9d4ca;
+
+  background: #ffffff;
+
+  border-radius: 7px;
+
+  color: #172554;
+
+  font-size: 19px;
+
+  cursor: pointer;
+}
+
+.settings-button:hover {
+  background: #f5f2ec;
+}
+
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.practice-main {
+  width: 100%;
+  height: calc(100% - 68px);
+
+  display: flex;
+
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================================
+   CODE EDITOR
+========================================= */
+
+.editor-section {
+  width: 58%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border-right: 1px solid #d8d3ca;
+}
+
+
+/* =========================================
+   EDITOR BOTTOM BAR
+========================================= */
+
+.editor-bottom {
+  width: 100%;
+
+  height: 62px;
+  min-height: 62px;
+
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  background: #ffffff;
+
+  border-top: 1px solid #ddd8ce;
+
+  box-sizing: border-box;
+}
+
+.bottom-spacer {
+  flex: 1;
+}
+
+
+/* =========================================
+   SHARE
+========================================= */
+
+.bottom-button {
+  height: 44px;
+
+  padding: 0 17px;
+
+  background: #ffffff;
+
+  border: 1px solid #ddd8ce;
+
+  border-radius: 7px;
+
+  color: #555;
+
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.bottom-button:hover {
+  background: #f6f3ed;
+}
+
+
+/* =========================================
+   LIVE
+========================================= */
+
+.live-button {
+  height: 44px;
+
+  padding: 0 17px;
+
+  background: #ffffff;
+
+  border: 1px solid #ddd8ce;
+
+  border-radius: 7px;
+
+  color: #aaa;
+
+  font-size: 15px;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   ADD SNIPPET
+========================================= */
+
+.snippet-button {
+  height: 46px;
+
+  padding: 0 20px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: #5bc0de;
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.snippet-button:hover {
+  background: #46b8da;
+}
+
+
+/* =========================================
+   OUTPUT
+========================================= */
+
+.output-section {
+  width: 42%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+}
+
+
+/* =========================================
+   OUTPUT HEADER
+========================================= */
+
+.output-header {
+  width: 100%;
+
+  height: 62px;
+  min-height: 62px;
+
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #ddd8ce;
+
+  box-sizing: border-box;
+}
+
+.output-header span {
+  font-size: 21px;
+
+  font-weight: 500;
+
+  color: #31416e;
+}
+
+
+/* =========================================
+   OUTPUT CONTENT
+========================================= */
+
+.output-content {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: auto;
+
+  padding: 18px;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+.output-content pre {
+  margin: 0;
+
+  font-family: Consolas, Monaco, monospace;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  color: #172554;
+
+  white-space: pre-wrap;
+}
+
+.empty-output {
+  color: #999;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   STDIN
+========================================= */
+
+.stdin-wrapper {
+  width: 100%;
+
+  height: 130px;
+  min-height: 130px;
+
+  background: #ffffff;
+
+  border-top: 1px solid #ddd8ce;
+}
+
+.stdin-label {
+  height: 36px;
+
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #f7f5f0;
+
+  border-bottom: 1px solid #ddd8ce;
+
+  color: #555;
+
+  font-size: 14px;
+}
+
+.stdin-input {
+  width: 100%;
+  height: 94px;
+
+  padding: 10px 12px;
+
+  box-sizing: border-box;
+
+  resize: none;
+
+  border: none;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #172554;
+
+  font-family: Consolas, Monaco, monospace;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   REMOVE DEFAULT BODY SPACE
+========================================= */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  min-height: 100%;
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 901px) {
+
+  .editor-section {
+    width: 58%;
+  }
+
+  .output-section {
+    width: 42%;
+  }
+}
+
+
+/* =========================================
+   TABLET / MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .practice-page {
+    top: 70px;
+
+    height: calc(100vh - 70px);
+  }
+
+  .practice-main {
+    flex-direction: column;
+  }
+
+  .editor-section {
+    width: 100%;
+    height: 60%;
+
+    border-right: none;
+    border-bottom: 1px solid #ddd8ce;
+  }
+
+  .output-section {
+    width: 100%;
+    height: 40%;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .practice-toolbar {
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .file-name {
+    display: none;
+  }
+
+  .toolbar-button {
+    display: none;
+  }
+
+  .settings-button {
+    width: 42px;
+  }
+
+  .language-select {
+    min-width: 85px;
+  }
+
+  .run-button {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}
