@@ -8,6 +8,64 @@ where relevant. Keep explanations beginner-friendly unless the user signals othe
 
 // @route POST /api/coding/ask
 // Body: { question, code, language }
+
+//
+export const runCode = async (req, res, next) => {
+  try {
+    const { code, language, input } = req.body;
+
+    if (!code) {
+      return res.status(400).json({ message: "Please provide code to run" });
+    }
+
+    // Frontend ke simple language names ko OnlineCompiler ke compiler IDs me map karein
+    const compilerMap = {
+      python: "python-3.14",
+      javascript: "nodejs-24",
+      js: "nodejs-24",
+      cpp: "g++-15",
+      "c++": "g++-15",
+      c: "gcc-15",
+      java: "openjdk-25",
+    };
+
+    const compiler = compilerMap[language?.toLowerCase()] || language || "python-3.14";
+
+    const response = await fetch("https://api.onlinecompiler.io/api/run-code-sync/", {
+      method: "POST",
+      headers: {
+        Authorization: process.env.ONLINECOMPILER_API_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        compiler,
+        code,
+        input: input || "",
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        message: data.error || data.detail || "Code execution failed",
+      });
+    }
+
+    res.json({
+      output: data.output,
+      error: data.error,
+      status: data.status,
+      exitCode: data.exit_code,
+      time: data.time,
+      memory: data.memory,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+//
+
 export const askCodingAssistant = async (req, res, next) => {
   try {
     const { question, code, language } = req.body;

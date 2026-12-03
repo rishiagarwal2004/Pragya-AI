@@ -45,23 +45,50 @@ int main() {
     setCode(codeTemplates[newLanguage]);
     setOutput("");
   };
-
-  const handleRun = () => {
+//
+    const handleRun = async () => {
     setIsRunning(true);
-    setOutput("");
+    setOutput("Running your code...");
 
-    // Temporary frontend response
-    // Backend execution baad mein connect karenge
-    setTimeout(() => {
-      setOutput(
-        "Running your code...\n\n" +
-        "✓ Code executed successfully\n\n" +
-        "Hello World!"
-      );
+    try {
+      // LocalStorage se login token nikalein (jis naam se aapne save kiya ho, aksar 'token' hota hai)
+      const token = localStorage.getItem("token");
 
+      const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const response = await fetch(`${API_BASE}/api/coding/run`, {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
+        body: JSON.stringify({
+          code: code,
+          language: language,
+          input: input,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setOutput(`Error: ${data.message || "Code execution failed"}`);
+        return;
+      }
+
+      // Agar code me compilation ya runtime error aaya ho toh wo dikhayein, warna output dikhayein
+      if (data.error) {
+        setOutput(`❌ Error:\n${data.error}`);
+      } else {
+        setOutput(data.output || "✓ Code executed successfully (No output)");
+      }
+    } catch (error) {
+      setOutput(`Server Error: ${error.message}`);
+    } finally {
       setIsRunning(false);
-    }, 800);
+    }
   };
+//
 
   const handleClear = () => {
     setCode("");
