@@ -30,8 +30,10 @@ const Login = () => {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "http://localhost:5000/api/auth/google";
+    const apiBase = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
+    window.location.href = `${apiBase}/api/auth/google`;
   };
+
 
   return (
     <div className="auth-page">
