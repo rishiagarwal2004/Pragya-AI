@@ -149,3 +149,5 @@ All routes except register/login require `Authorization: Bearer <token>`.
   extend if you add more point-earning actions.
 - **PDF handling**: uploaded PDFs are parsed in-memory with `pdf-parse` and never written to disk — only the
   AI-generated summary is persisted, keeping storage light and avoiding a file-storage/security surface.
+
+  ##URL https://pragya-ai-one.vercel.app
