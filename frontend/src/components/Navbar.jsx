@@ -12,12 +12,21 @@ const Navbar = () => {
     navigate("/login");
   };
 
+  const handleLogoClick = () => {
+    navigate("/", { replace: true });
+  };
+
   return (
     <nav className="navbar">
-      <div className="navbar-brand">
+      <NavLink
+        to="/"
+        onClick={handleLogoClick}
+        className="navbar-brand"
+        aria-label="Pragya AI dashboard"
+      >
         <span className="logo-dot" />
         <span className="pragya-logo">Pragya - AI</span>
-      </div>
+      </NavLink>
       <div className="navbar-links">
         <NavLink to="/" end>Dashboard</NavLink>
         <NavLink to="/chat">AI Chat</NavLink>
