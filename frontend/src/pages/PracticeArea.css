@@ -599,3 +599,338 @@ body,
     font-size: 14px;
   }
 }
+
+/* Interaction and visual polish */
+.practice-page {
+  background: #F1F0F6;
+  color: #24243A;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.practice-toolbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: #E5E1EA;
+  box-shadow: 0 4px 16px rgba(34, 36, 59, 0.05);
+}
+
+.run-button {
+  background: linear-gradient(135deg, #478A62, #32734D);
+  box-shadow: 0 5px 12px rgba(50, 115, 77, 0.18);
+  font-weight: 700;
+}
+
+.run-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3F8059, #286441);
+  box-shadow: 0 8px 18px rgba(50, 115, 77, 0.25);
+  transform: translateY(-1px);
+}
+
+.run-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.play-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  font-size: 0.65rem;
+}
+
+.file-name {
+  padding: 0.55rem 0.7rem;
+  color: #514A70;
+  background: #F6F4F8;
+  border: 1px solid #EAE7EF;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.edit-icon {
+  color: #8A8499;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.file-name:hover .edit-icon {
+  color: #443C68;
+  transform: rotate(-8deg);
+}
+
+.toolbar-button,
+.language-select,
+.settings-button,
+.bottom-button {
+  border-color: #E1DDE6;
+  border-radius: 9px;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.toolbar-button:hover,
+.settings-button:hover,
+.bottom-button:hover {
+  color: #342D59;
+  background: #F6F3FA;
+  border-color: #CFC8DB;
+  box-shadow: 0 4px 10px rgba(34, 36, 59, 0.07);
+  transform: translateY(-1px);
+}
+
+.toolbar-button > span {
+  color: #6B8F71;
+}
+
+.language-select {
+  font-weight: 600;
+}
+
+.language-select:hover,
+.language-select:focus {
+  background: #F8F6FB;
+  border-color: #B9B0CC;
+  box-shadow: 0 0 0 3px rgba(68, 60, 104, 0.08);
+}
+
+.settings-button:hover {
+  transform: translateY(-1px) rotate(12deg);
+}
+
+.practice-main {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  gap: 14px;
+  padding: 14px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(224, 164, 88, 0.08), transparent 45%),
+    #F1F0F6;
+}
+
+.editor-section {
+  width: calc(58% - 7px);
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E4E0E9;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(34, 36, 59, 0.06);
+}
+
+.output-section {
+  width: calc(42% - 7px);
+  overflow: hidden;
+  background: #191B29;
+  border: 1px solid #2B2D3C;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(34, 36, 59, 0.1);
+}
+
+.editor-bottom {
+  height: 58px;
+  min-height: 58px;
+  padding: 0 12px;
+  background: #FBFAFC;
+  border-top-color: #EAE7EF;
+}
+
+.bottom-button,
+.live-button {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.live-button {
+  color: #4F8059;
+  background: #EFF6EF;
+  border: 1px solid #DCEBDD;
+  cursor: not-allowed;
+}
+
+.snippet-button {
+  height: 40px;
+  padding: 0 15px;
+  background: linear-gradient(135deg, #5D85C6, #466DAA);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(70, 109, 170, 0.16);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.snippet-button:hover {
+  background: linear-gradient(135deg, #5279B7, #3D639F);
+  box-shadow: 0 7px 15px rgba(70, 109, 170, 0.24);
+  transform: translateY(-1px);
+}
+
+.output-header {
+  height: 54px;
+  min-height: 54px;
+  padding: 0 17px;
+  background: #202231;
+  border-bottom-color: #303242;
+}
+
+.output-header span {
+  color: #E7E5F0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.output-content {
+  background: #191B29;
+}
+
+.output-content pre {
+  color: #E6E7F0;
+  font-size: 0.86rem;
+}
+
+.empty-output {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #9295A7;
+  font-size: 0.82rem;
+}
+
+.empty-output::before {
+  color: #79B995;
+  content: "›_";
+  font-family: Consolas, Monaco, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stdin-wrapper {
+  height: 130px;
+  min-height: 130px;
+  background: #202231;
+  border-top-color: #303242;
+  transition: border-color 0.16s ease;
+}
+
+.stdin-wrapper:focus-within {
+  border-top-color: #768BC2;
+}
+
+.stdin-label {
+  height: 36px;
+  color: #D3D3DF;
+  background: #252737;
+  border-bottom-color: #303242;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stdin-label span {
+  color: #9295A7;
+}
+
+.stdin-input {
+  height: 94px;
+  color: #E6E7F0;
+  background: #202231;
+  font-size: 0.84rem;
+}
+
+.run-button:focus-visible,
+.toolbar-button:focus-visible,
+.language-select:focus-visible,
+.settings-button:focus-visible,
+.bottom-button:focus-visible,
+.snippet-button:focus-visible,
+.stdin-input:focus-visible {
+  outline: 2px solid #D5A95F;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .practice-main {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .editor-section,
+  .output-section {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .editor-section {
+    flex: 6 1 0;
+    height: auto;
+  }
+
+  .output-section {
+    flex: 4 1 0;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .practice-toolbar {
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .run-button {
+    height: 42px;
+    padding: 0 12px;
+    font-size: 0.82rem;
+  }
+
+  .language-wrapper,
+  .language-select {
+    height: 42px;
+  }
+
+  .language-select {
+    min-width: 82px;
+    padding: 0 9px;
+    font-size: 0.82rem;
+  }
+
+  .settings-button {
+    width: 40px;
+    height: 42px;
+  }
+
+  .editor-bottom {
+    gap: 7px;
+    padding: 0 8px;
+  }
+
+  .bottom-button,
+  .live-button {
+    padding: 0 9px;
+    font-size: 0.72rem;
+  }
+
+  .snippet-button {
+    padding: 0 9px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run-button,
+  .edit-icon,
+  .toolbar-button,
+  .language-select,
+  .settings-button,
+  .bottom-button,
+  .snippet-button,
+  .practice-main,
+  .empty-output,
+  .stdin-wrapper {
+    transition: none;
+  }
+}
