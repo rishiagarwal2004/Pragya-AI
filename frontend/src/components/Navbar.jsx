@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const navItems = [
@@ -54,6 +54,8 @@ const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
 
   useEffect(() => {
     const closeOnWideScreen = () => {
@@ -63,6 +65,22 @@ const Navbar = () => {
     return () => window.removeEventListener("resize", closeOnWideScreen);
   }, []);
 
+  useEffect(() => {
+    const closeProfileOnOutsideClick = (event) => {
+      if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
+    };
+    const closeProfileOnEscape = (event) => {
+      if (event.key === "Escape") setProfileOpen(false);
+    };
+
+    document.addEventListener("pointerdown", closeProfileOnOutsideClick);
+    document.addEventListener("keydown", closeProfileOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeProfileOnOutsideClick);
+      document.removeEventListener("keydown", closeProfileOnEscape);
+    };
+  }, []);
+
   if (!user) return null;
 
   const handleLogoClick = () => {
@@ -70,12 +88,16 @@ const Navbar = () => {
     setMenuOpen(false);
   };
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setProfileOpen(false);
+  };
 
   const handleLogout = () => {
     logout();
     navigate("/login");
     setMenuOpen(false);
+    setProfileOpen(false);
   };
 
   return (
@@ -96,7 +118,10 @@ const Navbar = () => {
           className="navbar-menu-toggle"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => {
+            setMenuOpen((open) => !open);
+            setProfileOpen(false);
+          }}
         >
           {menuOpen ? icons.close : icons.menu}
         </button>
@@ -116,11 +141,56 @@ const Navbar = () => {
               </NavLink>
             ))}
           </div>
-          <div className="navbar-user">
-            <span className="navbar-greeting">
-              <small>Welcome back</small>
-              <strong>{user.name?.split(" ")[0]}</strong>
-            </span>
+          <div className="navbar-user" ref={profileRef}>
+            <button
+              type="button"
+              className="navbar-profile-trigger"
+              aria-expanded={profileOpen}
+              aria-controls="navbar-profile-card"
+              aria-label={`${profileOpen ? "Hide" : "Show"} profile details for ${user.name || "your account"}`}
+              onClick={() => setProfileOpen((open) => !open)}
+            >
+              <span className="navbar-avatar" aria-hidden="true">
+                {user.name?.trim().charAt(0).toUpperCase() || "U"}
+              </span>
+              <span className="navbar-greeting">
+                <small>Welcome back</small>
+                <strong>{user.name?.split(" ")[0] || "Student"}</strong>
+              </span>
+              <svg className="navbar-profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </button>
+            <section
+              className="navbar-profile-card"
+              id="navbar-profile-card"
+              aria-labelledby="navbar-profile-title"
+              hidden={!profileOpen}
+            >
+              <div className="navbar-profile-heading">
+                <span className="navbar-avatar navbar-avatar-large" aria-hidden="true">
+                  {user.name?.trim().charAt(0).toUpperCase() || "U"}
+                </span>
+                <div className="navbar-profile-identity">
+                  <h2 id="navbar-profile-title">{user.name || "Student"}</h2>
+                  <p>{user.email || "Email not available"}</p>
+                </div>
+              </div>
+              <div className="navbar-profile-stats" aria-label="Study statistics">
+                <div>
+                  <strong>{user.stats?.studyStreak ?? 0}</strong>
+                  <span>Day streak</span>
+                </div>
+                <div>
+                  <strong>{user.stats?.quizzesTaken ?? 0}</strong>
+                  <span>Quizzes</span>
+                </div>
+                <div>
+                  <strong>{user.stats?.points ?? 0}</strong>
+                  <span>Points</span>
+                </div>
+              </div>
+            </section>
             <button type="button" onClick={handleLogout} className="btn-ghost" aria-label="Logout">
               Logout
             </button>

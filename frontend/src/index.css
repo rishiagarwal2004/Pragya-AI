@@ -260,6 +260,7 @@ h2 { font-size: 1.35rem; }
 }
 
 .navbar-user {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -267,6 +268,47 @@ h2 { font-size: 1.35rem; }
   padding-left: 0.8rem;
   border-left: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
+}
+
+.navbar-profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.2rem 0.45rem 0.2rem 0.2rem;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.navbar-profile-trigger:hover,
+.navbar-profile-trigger[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-profile-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.navbar-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  color: #2E2852;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: linear-gradient(145deg, #F4DCB4, #E0A458);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(224, 164, 88, 0.2);
 }
 
 .navbar-user:hover .navbar-greeting {
@@ -291,6 +333,119 @@ h2 { font-size: 1.35rem; }
   margin-top: 0.2rem;
   color: #FFFFFF;
   font-size: 0.85rem;
+}
+
+.navbar-profile-chevron {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+
+.navbar-profile-trigger[aria-expanded="true"] .navbar-profile-chevron {
+  transform: rotate(180deg);
+}
+
+.navbar-profile-card {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  z-index: 30;
+  width: min(340px, calc(100vw - 2rem));
+  padding: 1.1rem;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(22, 20, 42, 0.22);
+  animation: profileCardIn 0.18s ease-out;
+}
+
+.navbar-profile-card[hidden] {
+  display: none;
+}
+
+@keyframes profileCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.navbar-avatar-large {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  font-size: 1.05rem;
+}
+
+.navbar-profile-identity {
+  min-width: 0;
+}
+
+.navbar-profile-identity h2 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--indigo-deep);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-profile-identity p {
+  overflow-wrap: anywhere;
+  margin: 0.25rem 0 0;
+  color: #6B6A7D;
+  font-size: 0.8rem;
+}
+
+.navbar-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.navbar-profile-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.55rem 0.35rem;
+  text-align: center;
+  background: #F7F4EE;
+  border-radius: 10px;
+}
+
+.navbar-profile-stats strong {
+  color: var(--indigo-deep);
+  font-size: 1rem;
+}
+
+.navbar-profile-stats span {
+  color: #6B6A7D;
+  font-size: 0.65rem;
 }
 
 .btn-ghost {
@@ -319,6 +474,7 @@ h2 { font-size: 1.35rem; }
 .navbar-link:focus-visible,
 .navbar-brand:focus-visible,
 .navbar-menu-toggle:focus-visible,
+.navbar-profile-trigger:focus-visible,
 .navbar-user .btn-ghost:focus-visible {
   outline: 2px solid #F4DCB4;
   outline-offset: 3px;
@@ -334,6 +490,9 @@ h2 { font-size: 1.35rem; }
   .navbar-link,
   .navbar-link-icon,
   .navbar-menu-toggle,
+  .navbar-profile-trigger,
+  .navbar-profile-chevron,
+  .navbar-profile-card,
   .navbar-greeting,
   .btn-ghost {
     transition: none;
